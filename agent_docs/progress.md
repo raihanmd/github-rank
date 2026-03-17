@@ -11,7 +11,7 @@ LAST_UPDATED: [agent isi ini]
 <!-- Agent wajib update ini setelah tiap task selesai -->
 
 - [ ] T01 — Init monorepo
-- [ ] T02 — Shared types
+- [x] T02 — Shared types
       ...
 
 ## Last Session Summary
