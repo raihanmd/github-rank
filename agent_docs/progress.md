@@ -19,12 +19,14 @@ LAST_UPDATED: [agent isi ini]
 - [x] T17 — Prompt Engineering
 - [x] T19 — Landing page
 - [x] T21 — Result page
+- [x] T22 — Zustand store and React Query setup
+- [x] T23 — Loading state with progress
 
 ## Last Session Summary
 
-LAST_WORKING_ON: T21 — Result page
+LAST_WORKING_ON: T23 — Loading state with progress
 BLOCKER: none
-NEXT_ACTION: Continue with remaining frontend tasks (T22, T23, T24, T25)
+NEXT_ACTION: Continue with T24 (update component to use loading state)
 GIT_BRANCH: [branch aktif saat ini]
 
 ## Notes & Decisions Made
