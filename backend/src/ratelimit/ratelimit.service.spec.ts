@@ -79,11 +79,11 @@ describe("RateLimitService", () => {
 
   describe("getRateLimitKey", () => {
     it("should generate correct rate limit key format", () => {
-      const key = (service as unknown as { getRateLimitKey: (ip: string, username: string) => string }).getRateLimitKey.call(
-        service,
-        "192.168.1.1",
-        "testuser",
-      );
+      const key = (
+        service as unknown as {
+          getRateLimitKey: (ip: string, username: string) => string;
+        }
+      ).getRateLimitKey.call(service, "192.168.1.1", "testuser");
       expect(key).toBe("ratelimit:192.168.1.1:testuser");
     });
   });
@@ -96,8 +96,13 @@ describe("RateLimitService", () => {
       const result = await service.isAllowed("192.168.1.1", "testuser");
 
       expect(result).toBe(true);
-      expect(mockRedisIncr).toHaveBeenCalledWith("ratelimit:192.168.1.1:testuser");
-      expect(mockRedisExpire).toHaveBeenCalledWith("ratelimit:192.168.1.1:testuser", 3600);
+      expect(mockRedisIncr).toHaveBeenCalledWith(
+        "ratelimit:192.168.1.1:testuser",
+      );
+      expect(mockRedisExpire).toHaveBeenCalledWith(
+        "ratelimit:192.168.1.1:testuser",
+        3600,
+      );
     });
 
     it("should return true when at the limit", async () => {
@@ -129,7 +134,10 @@ describe("RateLimitService", () => {
     it("should return remaining requests when under limit", async () => {
       mockRedisGet.mockResolvedValue("5");
 
-      const result = await service.getRemainingRequests("192.168.1.1", "testuser");
+      const result = await service.getRemainingRequests(
+        "192.168.1.1",
+        "testuser",
+      );
 
       expect(result).toBe(5);
     });
@@ -137,7 +145,10 @@ describe("RateLimitService", () => {
     it("should return 0 when at limit", async () => {
       mockRedisGet.mockResolvedValue("10");
 
-      const result = await service.getRemainingRequests("192.168.1.1", "testuser");
+      const result = await service.getRemainingRequests(
+        "192.168.1.1",
+        "testuser",
+      );
 
       expect(result).toBe(0);
     });
@@ -145,7 +156,10 @@ describe("RateLimitService", () => {
     it("should return 0 when over limit", async () => {
       mockRedisGet.mockResolvedValue("15");
 
-      const result = await service.getRemainingRequests("192.168.1.1", "testuser");
+      const result = await service.getRemainingRequests(
+        "192.168.1.1",
+        "testuser",
+      );
 
       expect(result).toBe(0);
     });
@@ -153,7 +167,10 @@ describe("RateLimitService", () => {
     it("should return max when no requests made", async () => {
       mockRedisGet.mockResolvedValue(null);
 
-      const result = await service.getRemainingRequests("192.168.1.1", "testuser");
+      const result = await service.getRemainingRequests(
+        "192.168.1.1",
+        "testuser",
+      );
 
       expect(result).toBe(10);
     });

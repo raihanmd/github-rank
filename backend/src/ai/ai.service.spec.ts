@@ -82,17 +82,41 @@ describe("AiService", () => {
     overall_score: 75,
     summary: "Test user shows strong consistency and good project diversity.",
     dimensions: {
-      consistency: { score: 80, label: "Strong", insight: "Regular contribution patterns" },
+      consistency: {
+        score: 80,
+        label: "Strong",
+        insight: "Regular contribution patterns",
+      },
       impact: { score: 70, label: "Good", insight: "Growing project reach" },
-      breadth: { score: 75, label: "Good", insight: "Multiple language proficiency" },
-      depth: { score: 70, label: "Good", insight: "Active project maintenance" },
-      collaboration: { score: 65, label: "Moderate", insight: "Room for more open source" },
-      presentation: { score: 85, label: "Excellent", insight: "Well-documented profile" },
+      breadth: {
+        score: 75,
+        label: "Good",
+        insight: "Multiple language proficiency",
+      },
+      depth: {
+        score: 70,
+        label: "Good",
+        insight: "Active project maintenance",
+      },
+      collaboration: {
+        score: 65,
+        label: "Moderate",
+        insight: "Room for more open source",
+      },
+      presentation: {
+        score: 85,
+        label: "Excellent",
+        insight: "Well-documented profile",
+      },
     },
     strengths: ["Consistent contributor", "Good language diversity"],
     gaps: ["Low open source collaboration"],
     advice: [
-      { title: "Increase impact", action: "Focus on popular projects", impact: "high" },
+      {
+        title: "Increase impact",
+        action: "Focus on popular projects",
+        impact: "high",
+      },
     ],
     developer_archetype: "The Builder",
   };
@@ -116,9 +140,9 @@ describe("AiService", () => {
       delete process.env.AI_API_KEY;
 
       const testService = new AiService();
-      expect(() => (testService as unknown as { getApiKey: () => string }).getApiKey()).toThrow(
-        "AI_API_KEY environment variable is not set",
-      );
+      expect(() =>
+        (testService as unknown as { getApiKey: () => string }).getApiKey(),
+      ).toThrow("AI_API_KEY environment variable is not set");
 
       process.env.AI_API_KEY = originalEnv;
     });
@@ -128,7 +152,9 @@ describe("AiService", () => {
       process.env.AI_API_KEY = "test-key";
 
       const testService = new AiService();
-      expect((testService as unknown as { getApiKey: () => string }).getApiKey()).toBe("test-key");
+      expect(
+        (testService as unknown as { getApiKey: () => string }).getApiKey(),
+      ).toBe("test-key");
 
       process.env.AI_API_KEY = originalEnv;
     });
@@ -136,13 +162,15 @@ describe("AiService", () => {
 
   describe("buildPrompt", () => {
     it("should build a prompt with all input data", () => {
-      const prompt = (service as unknown as { buildPrompt: (input: AnalysisInput) => string }).buildPrompt.call(service, mockAnalysisInput);
+      const { user } = (
+        service as unknown as { buildPrompt: (input: AnalysisInput) => { system: string; user: string } }
+      ).buildPrompt.call(service, mockAnalysisInput);
 
-      expect(prompt).toContain("testuser");
-      expect(prompt).toContain("Test User");
-      expect(prompt).toContain("awesome-project");
-      expect(prompt).toContain("TypeScript");
-      expect(prompt).toContain("500");
+      expect(user).toContain("testuser");
+      expect(user).toContain("Test User");
+      expect(user).toContain("awesome-project");
+      expect(user).toContain("TypeScript");
+      expect(user).toContain("500");
     });
 
     it("should handle missing optional fields", () => {
@@ -176,16 +204,33 @@ describe("AiService", () => {
         profileReadme: { content: null },
       };
 
-      const prompt = (service as unknown as { buildPrompt: (input: AnalysisInput) => string }).buildPrompt.call(service, minimalInput);
+      const { user } = (
+        service as unknown as { buildPrompt: (input: AnalysisInput) => { system: string; user: string } }
+      ).buildPrompt.call(service, minimalInput);
 
-      expect(prompt).toContain("newuser");
-      expect(prompt).toContain("Not provided");
+      expect(user).toContain("newuser");
+      expect(user).toContain("Not provided");
+    });
+
+    it("should return system and user prompts separately", () => {
+      const { system, user } = (
+        service as unknown as { buildPrompt: (input: AnalysisInput) => { system: string; user: string } }
+      ).buildPrompt.call(service, mockAnalysisInput);
+
+      expect(system).toBeDefined();
+      expect(system).toContain("You are an expert GitHub profile analyst");
+      expect(user).toBeDefined();
+      expect(user).toContain("Analyze the following GitHub profile data");
     });
   });
 
   describe("parseAndValidateResponse", () => {
     it("should parse and validate valid JSON response", () => {
-      const result = (service as unknown as { parseAndValidateResponse: (response: string) => unknown }).parseAndValidateResponse.call(
+      const result = (
+        service as unknown as {
+          parseAndValidateResponse: (response: string) => unknown;
+        }
+      ).parseAndValidateResponse.call(
         service,
         JSON.stringify(mockValidAiResponse),
       );
@@ -196,20 +241,22 @@ describe("AiService", () => {
     it("should extract JSON from response with surrounding text", () => {
       const responseWithText = `Here is your analysis:\n${JSON.stringify(mockValidAiResponse)}\nLet me know if you need anything else!`;
 
-      const result = (service as unknown as { parseAndValidateResponse: (response: string) => unknown }).parseAndValidateResponse.call(
-        service,
-        responseWithText,
-      );
+      const result = (
+        service as unknown as {
+          parseAndValidateResponse: (response: string) => unknown;
+        }
+      ).parseAndValidateResponse.call(service, responseWithText);
 
       expect(result).toMatchObject(mockValidAiResponse);
     });
 
     it("should throw on invalid JSON", () => {
       expect(() =>
-        (service as unknown as { parseAndValidateResponse: (response: string) => unknown }).parseAndValidateResponse.call(
-          service,
-          "not valid json",
-        ),
+        (
+          service as unknown as {
+            parseAndValidateResponse: (response: string) => unknown;
+          }
+        ).parseAndValidateResponse.call(service, "not valid json"),
       ).toThrow();
     });
 
@@ -221,10 +268,11 @@ describe("AiService", () => {
       });
 
       expect(() =>
-        (service as unknown as { parseAndValidateResponse: (response: string) => unknown }).parseAndValidateResponse.call(
-          service,
-          invalidResponse,
-        ),
+        (
+          service as unknown as {
+            parseAndValidateResponse: (response: string) => unknown;
+          }
+        ).parseAndValidateResponse.call(service, invalidResponse),
       ).toThrow();
     });
   });
@@ -251,7 +299,9 @@ describe("AiService", () => {
         ok: true,
         json: () =>
           Promise.resolve({
-            choices: [{ message: { content: JSON.stringify(mockValidAiResponse) } }],
+            choices: [
+              { message: { content: JSON.stringify(mockValidAiResponse) } },
+            ],
           }),
       });
 

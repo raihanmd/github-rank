@@ -6,13 +6,13 @@ import {
   SocialData,
   ActivityEvent,
   ProfileReadme,
-} from "../types/shared.js";
+} from "../types/shared";
 import {
   GitHubProfileResponse,
   GitHubRepoResponse,
   GitHubEventResponse,
   GitHubGraphQLData,
-} from "../github/github.service.js";
+} from "../github/github.service";
 
 export interface RawGitHubData {
   username: string;
@@ -62,9 +62,7 @@ export class AnalyzeService {
     };
   }
 
-  private normalizeRepositories(
-    repos: GitHubRepoResponse[],
-  ): RepositoryData[] {
+  private normalizeRepositories(repos: GitHubRepoResponse[]): RepositoryData[] {
     if (!repos || repos.length === 0) {
       return [];
     }
@@ -105,8 +103,9 @@ export class AnalyzeService {
       switch (event.type) {
         case "PushEvent":
           type = "PushEvent";
-          const commits = (event.payload as { commits?: Array<{ message: string }> })
-            .commits?.length ?? 0;
+          const commits =
+            (event.payload as { commits?: Array<{ message: string }> }).commits
+              ?.length ?? 0;
           description = `Pushed ${commits} commit${commits !== 1 ? "s" : ""}`;
           break;
         case "PullRequestEvent":
@@ -116,7 +115,8 @@ export class AnalyzeService {
           break;
         case "IssuesEvent":
           type = "IssuesEvent";
-          const issueAction = (event.payload as { action?: string }).action ?? "";
+          const issueAction =
+            (event.payload as { action?: string }).action ?? "";
           description = `${issueAction} issue`;
           break;
         case "IssueCommentEvent":
@@ -125,7 +125,8 @@ export class AnalyzeService {
           break;
         case "CreateEvent":
           type = "CreateEvent";
-          const refType = (event.payload as { ref_type?: string }).ref_type ?? "";
+          const refType =
+            (event.payload as { ref_type?: string }).ref_type ?? "";
           description = `Created ${refType}`;
           break;
         case "WatchEvent":

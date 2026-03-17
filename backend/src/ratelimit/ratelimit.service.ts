@@ -33,13 +33,13 @@ export class RateLimitService implements OnModuleDestroy {
 
   async isAllowed(ip: string, username: string): Promise<boolean> {
     const key = this.getRateLimitKey(ip, username);
-    
+
     const current = await this.redis.incr(key);
-    
+
     if (current === 1) {
       await this.redis.expire(key, this.windowSeconds);
     }
-    
+
     return current <= this.maxRequests;
   }
 

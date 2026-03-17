@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import { ContributionData, LanguageData } from "../types/shared.js";
+import { ContributionData, LanguageData } from "../types/shared";
 
 export interface GitHubProfileResponse {
   login: string;

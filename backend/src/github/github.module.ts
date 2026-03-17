@@ -1,5 +1,5 @@
 import { Module } from "@nestjs/common";
-import { GitHubService } from "./github.service.js";
+import { GitHubService } from "./github.service";
 
 @Module({
   providers: [GitHubService],

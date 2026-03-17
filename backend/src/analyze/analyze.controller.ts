@@ -7,14 +7,13 @@ import {
   Req,
   BadRequestException,
   NotFoundException,
-  TooManyRequestsException,
 } from "@nestjs/common";
-import { Request } from "express";
-import { AnalyzeService, RawGitHubData } from "./analyze.service.js";
-import { GitHubService } from "../github/github.service.js";
-import { AiService } from "../ai/ai.service.js";
-import { CacheService } from "../cache/cache.service.js";
-import { RateLimitService } from "../ratelimit/ratelimit.service.js";
+import type { Request } from "express";
+import { AnalyzeService, RawGitHubData } from "./analyze.service";
+import { GitHubService } from "../github/github.service";
+import { AiService } from "../ai/ai.service";
+import { CacheService } from "../cache/cache.service";
+import { RateLimitService } from "../ratelimit/ratelimit.service";
 
 interface AnalyzeRequestBody {
   username: string;
@@ -46,7 +45,7 @@ export class AnalyzeController {
       username,
     );
     if (!rateLimitAllowed) {
-      throw new TooManyRequestsException({ error: "rate_limited" });
+      throw new BadRequestException({ error: "rate_limited" });
     }
 
     const cached = await this.cacheService.get(username);
@@ -92,7 +91,7 @@ export class AnalyzeController {
           throw new NotFoundException({ error: "user_not_found" });
         }
         if (error.name === "GitHubRateLimitError") {
-          throw new TooManyRequestsException({ error: "rate_limited" });
+          throw new BadRequestException({ error: "rate_limited" });
         }
       }
       throw error;

@@ -6,7 +6,7 @@ import {
   Logger,
 } from "@nestjs/common";
 import { Response } from "express";
-import { Prisma } from "src/generated/prisma/client";
+import { Prisma } from "../../generated/prisma/client";
 import z, { ZodError } from "zod";
 
 @Catch()

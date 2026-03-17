@@ -1,9 +1,9 @@
 import { ExecutionContext, UnauthorizedException } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
-import { JwtGuard } from "../guards/jwt.guard.js";
-import { Public } from "../decorators/public.decorator.js";
-import { Roles } from "../decorators/roles.decorator.js";
-import { EUserRole } from "../../types/index.js";
+import { JwtGuard } from "../guards/jwt.guard";
+import { Public } from "../decorators/public.decorator";
+import { Roles } from "../decorators/roles.decorator";
+import { EUserRole } from "../../types/index";
 import { jest } from "@jest/globals";
 
 describe("JwtGuard", () => {

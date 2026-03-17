@@ -1,5 +1,5 @@
 import { Module, Global } from "@nestjs/common";
-import { RateLimitService, REDIS_CLIENT } from "./ratelimit.service.js";
+import { RateLimitService, REDIS_CLIENT } from "./ratelimit.service";
 import Redis from "ioredis";
 
 @Global()

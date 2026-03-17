@@ -1,5 +1,5 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { AnalyzeService, RawGitHubData } from "./analyze.service.js";
+import { AnalyzeService, RawGitHubData } from "./analyze.service";
 
 describe("AnalyzeService", () => {
   let service: AnalyzeService;

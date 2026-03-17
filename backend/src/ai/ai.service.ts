@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { z } from "zod";
 import { AnalysisInput, AnalysisResult } from "../types/shared";
+import { SYSTEM_PROMPT, USER_PROMPT_TEMPLATE } from "./prompts/system-prompt";
 
 const DimensionScoreSchema = z.object({
   score: z.number().min(0).max(100),
@@ -56,71 +57,19 @@ export class AiService {
   }
 
   async analyze(input: AnalysisInput): Promise<AnalysisResult> {
-    const prompt = this.buildPrompt(input);
-    const response = await this.callKiloAi(prompt);
+    const { system, user } = this.buildPrompt(input);
+    const response = await this.callKiloAi(system, user);
     return this.parseAndValidateResponse(response);
   }
 
-  private buildPrompt(input: AnalysisInput): string {
-    return `You are an expert GitHub profile analyst. Analyze the following GitHub profile data and provide a structured evaluation.
-
-Profile Information:
-- Username: ${input.username}
-- Name: ${input.profile.name || "Not provided"}
-- Bio: ${input.profile.bio || "Not provided"}
-- Company: ${input.profile.company || "Not provided"}
-- Location: ${input.profile.location || "Not provided"}
-- Followers: ${input.profile.followers}
-- Following: ${input.profile.following}
-- Account created: ${input.profile.created_at}
-
-Repositories (${input.repositories.length}):
-${input.repositories.slice(0, 20).map((repo) => `
-- ${repo.name}: ${repo.stars} stars, ${repo.forks} forks, ${repo.language || "unknown"} language
-  Topics: ${repo.topics.join(", ") || "none"}
-  Updated: ${repo.updated_at}
-`).join("\n")}
-
-Contribution Stats:
-- Total Commits: ${input.contributions.totalCommits}
-- Total Contributions: ${input.contributions.totalContributions}
-- Current Streak: ${input.contributions.streaks.current} days
-- Longest Streak: ${input.contributions.streaks.longest} days
-- Active Days: ${input.contributions.activeDays}
-
-Languages (bytes):
-${input.languages.map((lang) => `- ${lang.language}: ${lang.bytes}`).join("\n")}
-
-Recent Events (last 90 days):
-${input.recentEvents.slice(0, 10).map((event) => `- ${event.type}: ${event.description} (${event.date})`).join("\n")}
-
-Profile README: ${input.profileReadme.content ? "Present (" + input.profileReadme.content.slice(0, 500) + "...)" : "Not present"}
-
-Based on this data, provide a JSON response with the following structure:
-{
-  "overall_grade": "A | B | C | D | F",
-  "overall_score": 0-100,
-  "summary": "2-3 sentence narrative summary",
-  "dimensions": {
-    "consistency": { "score": 0-100, "label": "string", "insight": "string" },
-    "impact": { "score": 0-100, "label": "string", "insight": "string" },
-    "breadth": { "score": 0-100, "label": "string", "insight": "string" },
-    "depth": { "score": 0-100, "label": "string", "insight": "string" },
-    "collaboration": { "score": 0-100, "label": "string", "insight": "string" },
-    "presentation": { "score": 0-100, "label": "string", "insight": "string" }
-  },
-  "strengths": ["strength1", "strength2"],
-  "gaps": ["gap1", "gap2"],
-  "advice": [
-    { "title": "string", "action": "string", "impact": "high|medium|low" }
-  ],
-  "developer_archetype": "The Builder | Maintainer | Explorer | Collaborator | Specialist | Generalist"
-}
-
-Respond ONLY with valid JSON, no additional text.`;
+  private buildPrompt(input: AnalysisInput): { system: string; user: string } {
+    return {
+      system: SYSTEM_PROMPT,
+      user: USER_PROMPT_TEMPLATE(input),
+    };
   }
 
-  private async callKiloAi(prompt: string): Promise<string> {
+  private async callKiloAi(systemPrompt: string, userPrompt: string): Promise<string> {
     const apiKey = this.getApiKey();
     const response = await fetch(this.apiUrl, {
       method: "POST",
@@ -133,11 +82,11 @@ Respond ONLY with valid JSON, no additional text.`;
         messages: [
           {
             role: "system",
-            content: "You are a helpful assistant that responds in JSON format.",
+            content: systemPrompt,
           },
           {
             role: "user",
-            content: prompt,
+            content: userPrompt,
           },
         ],
         temperature: 0.7,

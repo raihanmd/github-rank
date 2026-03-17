@@ -1,9 +1,9 @@
 import { Module } from "@nestjs/common";
-import { AnalyzeController } from "./analyze.controller.js";
-import { AnalyzeService } from "./analyze.service.js";
-import { GitHubModule } from "../github/github.module.js";
-import { CacheModule } from "../cache/cache.module.js";
-import { RateLimitModule } from "../ratelimit/ratelimit.module.js";
+import { AnalyzeController } from "./analyze.controller";
+import { AnalyzeService } from "./analyze.service";
+import { GitHubModule } from "../github/github.module";
+import { CacheModule } from "../cache/cache.module";
+import { RateLimitModule } from "../ratelimit/ratelimit.module";
 
 @Module({
   imports: [GitHubModule, CacheModule, RateLimitModule],

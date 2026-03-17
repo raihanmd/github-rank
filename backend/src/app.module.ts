@@ -1,8 +1,8 @@
 import { Module } from "@nestjs/common";
-import { CommonModule } from "./_common/common.module.js";
-import { AuthModule } from "./auth/auth.module.js";
-import { AiModule } from "./ai/ai.module.js";
-import { AnalyzeModule } from "./analyze/analyze.module.js";
+import { CommonModule } from "./_common/common.module";
+import { AuthModule } from "./auth/auth.module";
+import { AiModule } from "./ai/ai.module";
+import { AnalyzeModule } from "./analyze/analyze.module";
 
 @Module({
   imports: [CommonModule, AuthModule, AiModule, AnalyzeModule],

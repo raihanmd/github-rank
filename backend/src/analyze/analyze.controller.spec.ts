@@ -1,18 +1,18 @@
 import { Test, TestingModule } from "@nestjs/testing";
 import { jest } from "@jest/globals";
-import { AnalyzeController } from "./analyze.controller.js";
-import { AnalyzeService } from "./analyze.service.js";
-import { GitHubService } from "../github/github.service.js";
-import { AiService } from "../ai/ai.service.js";
-import { CacheService } from "../cache/cache.service.js";
-import { RateLimitService } from "../ratelimit/ratelimit.service.js";
+import { AnalyzeController } from "./analyze.controller";
+import { AnalyzeService } from "./analyze.service";
+import { GitHubService } from "../github/github.service";
+import { AiService } from "../ai/ai.service";
+import { CacheService } from "../cache/cache.service";
+import { RateLimitService } from "../ratelimit/ratelimit.service";
 import {
   NotFoundException,
   BadRequestException,
   TooManyRequestsException,
 } from "@nestjs/common";
-import { GitHubUserNotFoundError } from "../github/github.service.js";
-import { AnalysisResult } from "../types/shared.js";
+import { GitHubUserNotFoundError } from "../github/github.service";
+import { AnalysisResult } from "../types/shared";
 
 describe("AnalyzeController", () => {
   let controller: AnalyzeController;
