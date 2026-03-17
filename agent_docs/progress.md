@@ -14,14 +14,15 @@ LAST_UPDATED: [agent isi ini]
 - [x] T02 — Shared types
 - [x] T07 — GitHubService REST
 - [x] T09 — DataNormService (AnalyzeService)
+- [x] T10 — AIService
 
 ## Last Session Summary
 
 <!-- Agent wajib isi ini sebelum sesi berakhir -->
 
-LAST_WORKING_ON: T09 — DataNormService (AnalyzeService)
+LAST_WORKING_ON: T10 — AIService
 BLOCKER: none
-NEXT_ACTION: T10 — AIService
+NEXT_ACTION: T11/T12 — CacheService + RateLimitService
 GIT_BRANCH: [branch aktif saat ini]
 
 ## Notes & Decisions Made

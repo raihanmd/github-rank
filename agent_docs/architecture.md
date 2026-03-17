@@ -1,6 +1,7 @@
 # Architecture
 
 ## Service map
+
 ```
 Browser (Next.js App Router)
   └─ POST /api/analyze { username }
@@ -15,6 +16,7 @@ Backend (NestJS on Bun)
 ```
 
 ## Decision boundaries
+
 - Authentication: backend issues and validates tokens; frontend only forwards headers.
 - GitHub access: only `GitHubService` talks to GitHub REST/GraphQL APIs.
 - AI analysis: `AIService` encapsulates the Kilo AI call + schema validation.
@@ -23,11 +25,11 @@ Backend (NestJS on Bun)
 - Frontend state: UI state (search, filters) lives in Zustand; server data via TanStack Query.
 
 ## What lives where
-| Concern | Location |
-| ------- | -------- |
+
+| Concern                     | Location                                                                   |
+| --------------------------- | -------------------------------------------------------------------------- |
 | API contracts & shared DTOs | `backend/src/types/shared.ts` (mirrored to `frontend/src/types/shared.ts`) |
-| GitHub/AI orchestration | `backend/src/services/` |
-| HTTP routes + Zod validation | `backend/src/routes/` |
-| Persistent storage rules | `agent_docs/database.md` |
-| Landing + result UI | `frontend/src/app/` + `frontend/src/components/` |
-| Cross-service flow | `agent_docs/cross_service_patterns.md` |
+| GitHub/AI orchestration     | `backend/src/(domain))/`                                                   |
+| Persistent storage rules    | `agent_docs/database.md`                                                   |
+| Landing + result UI         | `frontend/src/app/` + `frontend/src/components/`                           |
+| Cross-service flow          | `agent_docs/cross_service_patterns.md`                                     |

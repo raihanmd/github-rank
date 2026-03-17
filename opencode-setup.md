@@ -172,15 +172,14 @@ Never run database migrations without explicit confirmation.
 
 ## Architecture layers — never skip
 
-Route → Controller → Service → Repository → Prisma
+Domain → Controller → Service → Repository → Prisma
 
 ## File placement
 
-- Route: src/routes/[feature].route.ts
-- Controller: src/controllers/[feature].controller.ts
-- Service: src/services/[feature].service.ts
-- Repository: src/repositories/[feature].repository.ts
-- Types: src/types/[feature].types.ts
+- Controller: src/(domain)/(domain).controller.ts
+- Service: src/(domain)/(domain).service.ts
+- Module: src/(domain)/(domain).module.ts
+- Types: src/(domain)/zod/
 - Shared: src/types/shared.ts (exported to frontend)
 
 ## Non-negotiables
@@ -233,13 +232,7 @@ Route → Controller → Service → Repository → Prisma
 
 ## What lives where
 
-| Concern       | Location                      |
-| ------------- | ----------------------------- |
-| Auth logic    | backend/src/services/auth     |
-| Shared types  | backend/src/types/shared.ts   |
-| API contracts | backend/src/routes/ (OpenAPI) |
-| UI state      | frontend/src/stores/          |
-| Server state  | TanStack Query (frontend)     |
+For backend folow the exisitng domain rule
 ```
 
 ---

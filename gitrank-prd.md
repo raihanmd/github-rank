@@ -223,12 +223,10 @@ gitrank/
 └── backend/
     ├── AGENTS.md
     └── src/
-        ├── routes/analyze.route.ts
-        ├── services/github.service.ts
-        ├── services/ai.service.ts
-        ├── services/cache.service.ts
-        ├── services/ratelimit.service.ts
-        └── types/shared.ts
+        └── (domain)
+            ├── (domain).module.ts
+            ├── (domain).service.ts
+            └── (domain).controller.ts
 ```
 
 ---

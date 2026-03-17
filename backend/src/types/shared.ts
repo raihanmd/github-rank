@@ -1,33 +1,33 @@
 export enum Grade {
-  A = 'A',
-  B = 'B',
-  C = 'C',
-  D = 'D',
-  F = 'F',
+  A = "A",
+  B = "B",
+  C = "C",
+  D = "D",
+  F = "F",
 }
 
 export enum DimensionType {
-  CONSISTENCY = 'consistency',
-  IMPACT = 'impact',
-  BREADTH = 'breadth',
-  DEPTH = 'depth',
-  COLLABORATION = 'collaboration',
-  PRESENTATION = 'presentation',
+  CONSISTENCY = "consistency",
+  IMPACT = "impact",
+  BREADTH = "breadth",
+  DEPTH = "depth",
+  COLLABORATION = "collaboration",
+  PRESENTATION = "presentation",
 }
 
 export enum AdviceImpact {
-  HIGH = 'high',
-  MEDIUM = 'medium',
-  LOW = 'low',
+  HIGH = "high",
+  MEDIUM = "medium",
+  LOW = "low",
 }
 
 export enum DeveloperArchetype {
-  BUILDER = 'The Builder',
-  MAINTAINER = 'Maintainer',
-  EXPLORER = 'Explorer',
-  COLLABORATOR = 'Collaborator',
-  SPECIALIST = 'Specialist',
-  GENERALIST = 'Generalist',
+  BUILDER = "The Builder",
+  MAINTAINER = "Maintainer",
+  EXPLORER = "Explorer",
+  COLLABORATOR = "Collaborator",
+  SPECIALIST = "Specialist",
+  GENERALIST = "Generalist",
 }
 
 export interface ProfileData {
@@ -83,7 +83,15 @@ export interface SocialData {
 }
 
 export interface ActivityEvent {
-  type: 'PushEvent' | 'PullRequestEvent' | 'IssuesEvent' | 'IssueCommentEvent' | 'CreateEvent' | 'WatchEvent' | 'ForkEvent' | 'Other';
+  type:
+    | "PushEvent"
+    | "PullRequestEvent"
+    | "IssuesEvent"
+    | "IssueCommentEvent"
+    | "CreateEvent"
+    | "WatchEvent"
+    | "ForkEvent"
+    | "Other";
   repo: string;
   date: string;
   description: string;
