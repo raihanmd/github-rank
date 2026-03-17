@@ -16,10 +16,11 @@ LAST_UPDATED: [agent isi ini]
 - [x] T09 — DataNormService (AnalyzeService)
 - [x] T12 — RateLimitService
 - [x] T13 — Analyze API endpoint
+- [x] T17 — Prompt Engineering
 
 ## Last Session Summary
 
-LAST_WORKING_ON: T13 — Analyze API endpoint
+LAST_WORKING_ON: T17 — Prompt Engineering
 BLOCKER: none
 NEXT_ACTION: Continue with next task
 GIT_BRANCH: [branch aktif saat ini]
