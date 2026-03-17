@@ -14,17 +14,13 @@ LAST_UPDATED: [agent isi ini]
 - [x] T02 — Shared types
 - [x] T07 — GitHubService REST
 - [x] T09 — DataNormService (AnalyzeService)
-- [x] T11 — CacheService
-- [x] T10 — AIService
-- [x] T08 (refactor) — Merge GitHub REST+GraphQL into domain pattern
+- [x] T12 — RateLimitService
 
 ## Last Session Summary
 
-<!-- Agent wajib isi ini sebelum sesi berakhir -->
-
-LAST_WORKING_ON: CacheService (T11)
+LAST_WORKING_ON: RateLimitService (T12)
 BLOCKER: none
-NEXT_ACTION: T12 — RateLimitService
+NEXT_ACTION: T13 — Analyze API endpoint
 GIT_BRANCH: [branch aktif saat ini]
 
 ## Notes & Decisions Made
