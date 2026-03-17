@@ -18,12 +18,13 @@ LAST_UPDATED: [agent isi ini]
 - [x] T13 — Analyze API endpoint
 - [x] T17 — Prompt Engineering
 - [x] T19 — Landing page
+- [x] T21 — Result page
 
 ## Last Session Summary
 
-LAST_WORKING_ON: T19 — Landing page
+LAST_WORKING_ON: T21 — Result page
 BLOCKER: none
-NEXT_ACTION: Continue with next task
+NEXT_ACTION: Continue with remaining frontend tasks (T22, T23, T24, T25)
 GIT_BRANCH: [branch aktif saat ini]
 
 ## Notes & Decisions Made
