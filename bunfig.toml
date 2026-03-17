@@ -1,0 +1,3 @@
+[install]
+workspaces = true
+saveTextLockfile = true
