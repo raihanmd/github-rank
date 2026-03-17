@@ -10,17 +10,18 @@ LAST_UPDATED: [agent isi ini]
 
 <!-- Agent wajib update ini setelah tiap task selesai -->
 
-- [ ] T01 — Init monorepo
+- [x] T01 — Init monorepo
 - [x] T02 — Shared types
-      ...
+- [x] T07 — GitHubService REST
+- [x] T09 — DataNormService (AnalyzeService)
 
 ## Last Session Summary
 
 <!-- Agent wajib isi ini sebelum sesi berakhir -->
 
-LAST_WORKING_ON: [task ID dan nama]
-BLOCKER: [kalau ada, atau "none"]
-NEXT_ACTION: [task ID berikutnya yang harus dikerjakan]
+LAST_WORKING_ON: T09 — DataNormService (AnalyzeService)
+BLOCKER: none
+NEXT_ACTION: T10 — AIService
 GIT_BRANCH: [branch aktif saat ini]
 
 ## Notes & Decisions Made
