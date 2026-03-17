@@ -1,10 +1,17 @@
 import { Module } from "@nestjs/common";
-import { CommonModule } from "./_common/common.module";
-import { AuthModule } from "./auth/auth.module";
 import { AiModule } from "./ai/ai.module";
 import { AnalyzeModule } from "./analyze/analyze.module";
+import { CacheModule } from "./cache/cache.module";
+import { GitHubModule } from "./github/github.module";
+import { RateLimitModule } from "./ratelimit/ratelimit.module";
 
 @Module({
-  imports: [CommonModule, AuthModule, AiModule, AnalyzeModule],
+  imports: [
+    AiModule,
+    AnalyzeModule,
+    CacheModule,
+    GitHubModule,
+    RateLimitModule,
+  ],
 })
 export class AppModule {}

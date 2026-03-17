@@ -1,9 +1,11 @@
 import { Module, Global } from "@nestjs/common";
+import { ConfigModule } from "@nestjs/config";
 import { CacheService, REDIS_CLIENT } from "./cache.service";
 import Redis from "ioredis";
 
 @Global()
 @Module({
+  imports: [ConfigModule],
   providers: [
     CacheService,
     {
