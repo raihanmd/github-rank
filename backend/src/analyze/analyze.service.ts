@@ -11,8 +11,8 @@ import {
   GitHubProfileResponse,
   GitHubRepoResponse,
   GitHubEventResponse,
-} from "../services/github-rest.service.js";
-import { GitHubGraphQLData } from "../services/github-graphql.service.js";
+  GitHubGraphQLData,
+} from "../github/github.service.js";
 
 export interface RawGitHubData {
   username: string;

@@ -1,6 +1,77 @@
 import { Injectable } from "@nestjs/common";
 import { ContributionData, LanguageData } from "../types/shared.js";
 
+export interface GitHubProfileResponse {
+  login: string;
+  id: number;
+  avatar_url: string;
+  name: string | null;
+  company: string | null;
+  blog: string;
+  location: string | null;
+  email: string | null;
+  bio: string | null;
+  twitter_username: string | null;
+  public_repos: number;
+  public_gists: number;
+  followers: number;
+  following: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface GitHubRepoResponse {
+  id: number;
+  name: string;
+  full_name: string;
+  private: boolean;
+  fork: boolean;
+  html_url: string;
+  description: string | null;
+  url: string;
+  stargazers_count: number;
+  watchers_count: number;
+  forks_count: number;
+  language: string | null;
+  topics: string[];
+  size: number;
+  updated_at: string;
+  license: { key: string; name: string } | null;
+  forks: number;
+  open_issues: number;
+  watchers: number;
+  default_branch: string;
+}
+
+export interface GitHubEventResponse {
+  id: string;
+  type: string;
+  actor: {
+    login: string;
+    id: number;
+    avatar_url: string;
+  };
+  repo: {
+    id: number;
+    name: string;
+    url: string;
+  };
+  payload: Record<string, unknown>;
+  public: boolean;
+  created_at: string;
+}
+
+export interface GitHubUserData {
+  profile: GitHubProfileResponse;
+  repositories: GitHubRepoResponse[];
+  events: GitHubEventResponse[];
+}
+
+export interface GitHubGraphQLData {
+  contributions: ContributionData;
+  languages: LanguageData[];
+}
+
 const CONTRIBUTION_QUERY = `
 query($username: String!) {
   user(login: $username) {
@@ -84,14 +155,10 @@ interface LanguagesResponse {
   };
 }
 
-export interface GitHubGraphQLData {
-  contributions: ContributionData;
-  languages: LanguageData[];
-}
-
 @Injectable()
-export class GitHubGraphQLService {
-  private readonly baseUrl = "https://api.github.com/graphql";
+export class GitHubService {
+  private readonly restBaseUrl = "https://api.github.com";
+  private readonly graphqlBaseUrl = "https://api.github.com/graphql";
 
   constructor() {}
 
@@ -99,7 +166,17 @@ export class GitHubGraphQLService {
     return process.env.GITHUB_TOKEN;
   }
 
-  private getHeaders(): HeadersInit {
+  private getRestHeaders(): HeadersInit {
+    const headers: HeadersInit = {
+      Accept: "application/vnd.github.v3+json",
+    };
+    if (this.token) {
+      headers.Authorization = `Bearer ${this.token}`;
+    }
+    return headers;
+  }
+
+  private getGraphQLHeaders(): HeadersInit {
     const headers: HeadersInit = {
       "Content-Type": "application/json",
     };
@@ -109,22 +186,100 @@ export class GitHubGraphQLService {
     return headers;
   }
 
-  async fetchGraphQLData(username: string): Promise<GitHubGraphQLData> {
-    const [contributions, languages] = await Promise.all([
-      this.fetchContributions(username),
-      this.fetchLanguages(username),
-    ]);
+  async fetchProfile(username: string): Promise<GitHubProfileResponse> {
+    const response = await fetch(`${this.restBaseUrl}/users/${username}`, {
+      headers: this.getRestHeaders(),
+    });
 
-    return {
-      contributions,
-      languages,
-    };
+    if (response.status === 404) {
+      throw new GitHubUserNotFoundError(username);
+    }
+
+    if (response.status === 403) {
+      const rateLimitRemaining = response.headers.get("X-RateLimit-Remaining");
+      if (rateLimitRemaining === "0") {
+        throw new GitHubRateLimitError();
+      }
+    }
+
+    if (!response.ok) {
+      throw new GitHubApiError(
+        `Failed to fetch profile: ${response.statusText}`,
+        response.status,
+      );
+    }
+
+    return response.json() as Promise<GitHubProfileResponse>;
+  }
+
+  async fetchRepositories(
+    username: string,
+    options?: { perPage?: number; page?: number },
+  ): Promise<GitHubRepoResponse[]> {
+    const perPage = options?.perPage ?? 100;
+    const page = options?.page ?? 1;
+
+    const response = await fetch(
+      `${this.restBaseUrl}/users/${username}/repos?per_page=${perPage}&page=${page}&sort=updated`,
+      {
+        headers: this.getRestHeaders(),
+      },
+    );
+
+    if (response.status === 404) {
+      throw new GitHubUserNotFoundError(username);
+    }
+
+    if (response.status === 403) {
+      const rateLimitRemaining = response.headers.get("X-RateLimit-Remaining");
+      if (rateLimitRemaining === "0") {
+        throw new GitHubRateLimitError();
+      }
+    }
+
+    if (!response.ok) {
+      throw new GitHubApiError(
+        `Failed to fetch repositories: ${response.statusText}`,
+        response.status,
+      );
+    }
+
+    return response.json() as Promise<GitHubRepoResponse[]>;
+  }
+
+  async fetchEvents(username: string): Promise<GitHubEventResponse[]> {
+    const response = await fetch(
+      `${this.restBaseUrl}/users/${username}/events?per_page=90`,
+      {
+        headers: this.getRestHeaders(),
+      },
+    );
+
+    if (response.status === 404) {
+      throw new GitHubUserNotFoundError(username);
+    }
+
+    if (response.status === 403) {
+      const rateLimitRemaining = response.headers.get("X-RateLimit-Remaining");
+      if (rateLimitRemaining === "0") {
+        throw new GitHubRateLimitError();
+      }
+    }
+
+    if (!response.ok) {
+      throw new GitHubApiError(
+        `Failed to fetch events: ${response.statusText}`,
+        response.status,
+      );
+    }
+
+    return response.json() as Promise<GitHubEventResponse[]>;
   }
 
   async fetchContributions(username: string): Promise<ContributionData> {
-    const response = await fetch(this.baseUrl, {
+    const response = await fetch(this.graphqlBaseUrl, {
       method: "POST",
-      headers: this.getHeaders(),
+      headers: this.getGraphQLHeaders(),
       body: JSON.stringify({
         query: CONTRIBUTION_QUERY,
         variables: { username },
@@ -170,9 +325,9 @@ export class GitHubGraphQLService {
   }
 
   async fetchLanguages(username: string): Promise<LanguageData[]> {
-    const response = await fetch(this.baseUrl, {
+    const response = await fetch(this.graphqlBaseUrl, {
       method: "POST",
-      headers: this.getHeaders(),
+      headers: this.getGraphQLHeaders(),
       body: JSON.stringify({
         query: LANGUAGES_QUERY,
         variables: { username, first: 100 },
@@ -271,6 +426,30 @@ export class GitHubGraphQLService {
   }
 }
 
+export class GitHubUserNotFoundError extends Error {
+  constructor(username: string) {
+    super(`GitHub user not found: ${username}`);
+    this.name = "GitHubUserNotFoundError";
+  }
+}
+
+export class GitHubRateLimitError extends Error {
+  constructor() {
+    super("GitHub API rate limit exceeded");
+    this.name = "GitHubRateLimitError";
+  }
+}
+
+export class GitHubApiError extends Error {
+  constructor(
+    message: string,
+    public readonly statusCode: number,
+  ) {
+    super(message);
+    this.name = "GitHubApiError";
+  }
+}
+
 export class GitHubGraphQLError extends Error {
   constructor(
     message: string,
@@ -278,12 +457,5 @@ export class GitHubGraphQLError extends Error {
   ) {
     super(message);
     this.name = "GitHubGraphQLError";
-  }
-}
-
-export class GitHubUserNotFoundError extends Error {
-  constructor(username: string) {
-    super(`GitHub user not found: ${username}`);
-    this.name = "GitHubUserNotFoundError";
   }
 }
