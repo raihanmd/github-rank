@@ -21,12 +21,14 @@ LAST_UPDATED: [agent isi ini]
 - [x] T21 — Result page
 - [x] T22 — Zustand store and React Query setup
 - [x] T23 — Loading state with progress
+- [x] T24 — Connect search to API
+- [x] T25 — Handle errors properly
 
 ## Last Session Summary
 
-LAST_WORKING_ON: T23 — Loading state with progress
+LAST_WORKING_ON: T24 + T25 — Connect search to API and handle errors
 BLOCKER: none
-NEXT_ACTION: Continue with T24 (update component to use loading state)
+NEXT_ACTION: Update result page to fetch data from API instead of using mock data
 GIT_BRANCH: [branch aktif saat ini]
 
 ## Notes & Decisions Made
