@@ -17,10 +17,11 @@ LAST_UPDATED: [agent isi ini]
 - [x] T12 — RateLimitService
 - [x] T13 — Analyze API endpoint
 - [x] T17 — Prompt Engineering
+- [x] T19 — Landing page
 
 ## Last Session Summary
 
-LAST_WORKING_ON: T17 — Prompt Engineering
+LAST_WORKING_ON: T19 — Landing page
 BLOCKER: none
 NEXT_ACTION: Continue with next task
 GIT_BRANCH: [branch aktif saat ini]
@@ -28,3 +29,5 @@ GIT_BRANCH: [branch aktif saat ini]
 ## Notes & Decisions Made
 
 <!-- ADR ringan — keputusan yang dibuat selama development -->
+
+Landing page with search form already implemented in frontend/app/page.tsx and frontend/components/search/SearchForm.tsx. Uses shadcn/ui Input/Button components. TypeScript compiles clean.
